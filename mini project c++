@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+class GuessGame {
+private:
+    int number;      // secret number
+    int attempts;    // count attempts
+
+public:
+    GuessGame() {
+        number = 42;   // you can change this number
+        attempts = 0;
+    }
+
+    void play() {
+        int guess;
+        cout << "🎯 Welcome to Number Guessing Game 🎯\n";
+        cout << "Guess the number between 1 and 100\n";
+
+        do {
+            cout << "Enter your guess: ";
+            cin >> guess;
+            attempts++;
+
+            if (guess > number)
+                cout << "Too high! Try again.\n";
+            else if (guess < number)
+                cout << "Too low! Try again.\n";
+            else
+                cout << "🎉 Congratulations! You guessed it in " << attempts << " attempts!\n";
+        } while (guess != number);
+    }
+};
+
+int main() {
+    GuessGame game;
+    game.play();
+    return 0;
+}
